@@ -573,6 +573,29 @@ body.path-mod[id$="-view"] #page-header .page-header-headings,
     }
 }
 
+// Match Cooperacion's viewport anchoring on limited-width desktop layouts.
+// Keep Boost's widths, transitions and mobile behaviour.
+@include media-breakpoint-up(lg) {
+    body.limitedwidth .drawer[data-region="fixed-drawer"].show,
+    body.pagelayout-standard .drawer[data-region="fixed-drawer"].show {
+        top: $navbar-height;
+        height: calc(100vh - #{$navbar-height});
+        max-height: calc(100vh - #{$navbar-height});
+    }
+
+    body.limitedwidth .drawer.drawer-left.show,
+    body.pagelayout-standard .drawer.drawer-left.show {
+        left: 0 !important;
+        right: auto !important;
+    }
+
+    body.limitedwidth .drawer.drawer-right.show,
+    body.pagelayout-standard .drawer.drawer-right.show {
+        left: auto !important;
+        right: 0 !important;
+    }
+}
+
 // Activity pages show a fixed breadcrumb below the navbar. Move both drawer
 // panels and their closed-state controls below that strip on desktop.
 @include media-breakpoint-up(md) {
