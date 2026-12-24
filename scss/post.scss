@@ -352,11 +352,19 @@ code,
     border-bottom: 8px solid var(--color-area);
     border-radius: 0 0 .6rem .6rem;
     color: $black;
-    font-size: clamp(2rem, 3vw, 3.25rem);
+    // Restore the 4.1 course title scale; override the generic h1.h2 size.
+    font-size: 2.5em !important;
     font-weight: 700 !important;
     line-height: 1.12;
     padding: 0 0 .15em;
     text-align: left !important;
+}
+
+@include media-breakpoint-down(md) {
+    .path-course-view #page-header h1.h2 {
+        font-size: 1.75em !important;
+        overflow-wrap: break-word;
+    }
 }
 
 .instancename {
