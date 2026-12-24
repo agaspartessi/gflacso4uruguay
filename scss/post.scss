@@ -549,8 +549,8 @@ body.path-mod[id$="-view"] #page-header .page-header-headings,
     }
 
     .drawer-toggler.drawer-left-toggle {
-        left: 0;
-        right: auto;
+        left: 0 !important;
+        right: auto !important;
 
         .btn {
             border-radius: 0 0.5rem 0.5rem 0;
@@ -558,8 +558,8 @@ body.path-mod[id$="-view"] #page-header .page-header-headings,
     }
 
     .drawer-toggler.drawer-right-toggle {
-        left: auto;
-        right: 0;
+        left: auto !important;
+        right: 0 !important;
 
         .btn {
             border-radius: 0.5rem 0 0 0.5rem;
