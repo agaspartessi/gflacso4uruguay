@@ -335,7 +335,7 @@ code,
     font-size: 2.5em;
     line-height: 110%;
     border-bottom: 8px solid var(--color-area);
-    padding: 0.2em 0;
+    padding: 0.2em 0.55em;
     font-weight: 400;
     color: $black;
     width: 100% !important;
@@ -2482,7 +2482,7 @@ ul.onetopic {
 
 .path-mod .activity-description {
     padding-top: 1em;
-    width: clamp(45ch, 100%, 85ch);
+    width: 100%;
     margin-inline: auto;
     font-family: "Roboto", serif;
     font-size: 0.9em;
@@ -7731,3 +7731,29 @@ body.format-onetopic.path-course-view .activity-item:not([style]) {
 //ivan.castiblanco@gmail.com
 //Buenos Aires - Argentina
 //2024
+
+
+// Moodle 5.3: ajustes acotados a las vistas revisadas en Uruguay.
+#page-my-index #page-header span.h2 {
+    padding: .2em .55em;
+    line-height: 1.25;
+}
+
+.path-mod #region-main > .activity-header {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+#page-mod-questionnaire-report .mod_questionnaire_reportpage .qn-question {
+    display: block;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+#page-grade-report-grader .secondary-navigation {
+    padding-bottom: .75rem;
+}
+#page-grade-report-grader .tertiary-navigation {
+    margin-bottom: .75rem;
+}
