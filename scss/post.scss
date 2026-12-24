@@ -408,7 +408,8 @@ body.path-mod #region-main {
 // Module view pages render their heading again inside the activity content.
 // Retain that heading and the breadcrumb; hide only Boost's duplicate above
 // the secondary navigation, leaving edit and grading screens alone.
-body.path-mod[id$="-view"] #page-header .page-header-headings {
+body.path-mod[id$="-view"] #page-header .page-header-headings,
+#page-mod-forum-discuss #page-header .page-header-headings {
     display: none;
 }
 
@@ -1189,7 +1190,8 @@ body.path-mod[id$="-view"] #page-header .page-header-headings {
 
 // Forum pages can render an activity header with no visible description.
 // Keep its content available while avoiding an empty padded panel.
-#page-mod-forum-view .activity-header {
+#page-mod-forum-view .activity-header,
+#page-mod-forum-discuss .activity-header {
     background: transparent;
     border: 0;
     border-radius: 0;
@@ -7751,9 +7753,48 @@ body.format-onetopic.path-course-view .activity-item:not([style]) {
     overflow-wrap: break-word;
 }
 
-#page-grade-report-grader .secondary-navigation {
+#page-grade-report-grader-index .secondary-navigation {
     padding-bottom: .75rem;
 }
-#page-grade-report-grader .tertiary-navigation {
+#page-grade-report-grader-index .tertiary-navigation {
     margin-bottom: .75rem;
+}
+
+// Discussion pages share the clean activity navigation used by course views.
+#page-mod-forum-discuss .secondary-navigation .navigation {
+    background-color: transparent;
+}
+
+// Long grade item names must not increase the height of every column.
+// The full name remains in Moodle's title attribute and accessible link text.
+.path-grade-report-grader .gradeparent .heading .gradeitemheader {
+    white-space: nowrap;
+    text-wrap: nowrap;
+}
+
+// Dashboard: use the restrained heading treatment from Academico,
+// keeping Uruguay's institutional fonts and accent colour.
+#page-my-index #page.drawers > .main-inner,
+#page-my-index #region-main {
+    background-color: $white;
+}
+#page-my-index #page-header h1.h2 {
+    background: transparent;
+    border: 0 !important;
+    border-radius: 0;
+    font-family: $font-family-condensed;
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    font-weight: 500 !important;
+    line-height: 1.2;
+    padding: .2em 0;
+    color: var(--color-area);
+}
+#page-my-index #page-header h1.h2::after {
+    content: "";
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: 4px;
+    margin-top: 15px;
+    background-color: var(--color-area);
 }
