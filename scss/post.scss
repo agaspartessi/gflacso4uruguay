@@ -7829,3 +7829,47 @@ body.format-onetopic.path-course-view .activity-item:not([style]) {
     margin-top: 15px;
     background-color: var(--color-area);
 }
+
+// Grader: one scroll container for both axes. Boost's sticky rows cannot follow
+// document scrolling through an unbounded overflow:auto ancestor.
+// Heights/offsets are measured by grader_sticky; no course IDs or category limits.
+.path-grade-report-grader .gradeparent.uy-grader-sticky {
+    max-width: 100%;
+    max-height: max(calc(var(--uy-grader-headers-height) + 8rem),
+        calc(100vh - var(--uy-grader-navbar-height) - var(--uy-grader-footer-height) - 2rem));
+    max-height: max(calc(var(--uy-grader-headers-height) + 8rem),
+        calc(100dvh - var(--uy-grader-navbar-height) - var(--uy-grader-footer-height) - 2rem));
+    overflow: auto;
+    scroll-padding-top: var(--uy-grader-headers-height);
+
+    .uy-grader-heading {
+        position: sticky;
+        top: var(--uy-grader-row-top);
+        z-index: var(--uy-grader-row-layer);
+    }
+
+    // The top-left cell spans the category rows; retain it on horizontal scroll.
+    .topleft {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+    }
+
+    // The average belongs to this scrollport, not to the document's fixed footer.
+    tr.lastrow:not(.userrow) {
+        bottom: 0;
+    }
+}
+
+@media print {
+    .path-grade-report-grader .gradeparent.uy-grader-sticky {
+        max-height: none;
+        overflow: visible;
+
+        .uy-grader-heading,
+        .topleft {
+            position: static;
+        }
+    }
+}
+
